@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 3D Weather Radar, NEXRAD Level II Viewer with Charts - ProEssentials</title>
+<meta name="description" content="React weather radar viewer: live NEXRAD Level II scans of 160 US stations, storms in 3D, map, cross section and loop, drawn with WebGPU.">
+<link rel="icon" href="./favicon.ico">
+</head>
+<body>
+<div id="root"></div>
+<article id="how">
+  <h2>A 3D weather radar that runs in the browser</h2>
+  <p>
+    This page reads the raw NEXRAD Level II scans of the National Weather Service, live from the open data of NOAA. Choose one of 160 stations in the United States, or click on another radar on the map.
+    A new scan appears by itself, every 4 to 10 minutes. There is no server between the radar data and your browser, and no account.
+  </p>
+  <p>
+    It begins with a stored storm, a squall line west of Dallas on March 4, 2025. "Where is weather now?" finds the radars that see the most rain or snow at this moment.
+  </p>
+  <h2>Storms in 3D, cut open</h2>
+  <ul>
+    <li>The 3D view is made from all turns of the antenna, from 0.5 to 19.5 degrees. The surface goes around everything with at least the reflectivity that you choose, and its color is the height.</li>
+    <li>Drag the line on the map, or one of its ends. The storm opens there and shows its core, and the cross section below has the same values with their heights.</li>
+    <li>Drag in 3D to turn the storm, use the mouse wheel to zoom, drag with the shift key to move it. A double click lets it rotate.</li>
+    <li>The mouse on the map shows the value and all beams above this place.</li>
+  </ul>
+  <h2>Reflectivity, velocity and dual polarization</h2>
+  <p>
+    Reflectivity shows how much rain, hail or snow there is, in the colors of the National Weather Service. Velocity shows the wind along the beam: green comes to the radar, red goes away, side by side they can be a rotation.
+    Width, ZDR, correlation and phase are there when the radar sends them. The loop shows the last 12 scans on the map.
+  </p>
+  <h2>Your own Level II files</h2>
+  <p>
+    Open a file with a click, or drop it on the page. All NEXRAD files since 1991 work, from the large radars and from the terminal radars at airports. The file stays on your computer.
+  </p>
+  <h2>How React is used</h2>
+  <p>
+    Four charts made with <code>proessentials-react</code> share one state: the product, the line and the place under the mouse. The files are read in a web worker, and the charts are drawn with WebGPU.
+  </p>
+  <p>
+    <a href="https://gigasoft.com/react-chart-library">React chart library</a>,
+    <a href="https://www.npmjs.com/package/proessentials-react">npm install proessentials-react</a>,
+    <a href="https://gigasoft.com/react-ct-mri-dicom-nifti-viewer-live-demo/">a React CT and MRI viewer with 3D and slices</a>,
+    <a href="https://gigasoft.com/license">free for commercial use under USD 250,000 annual revenue</a>
+  </p>
+  <p>Not for decisions about safety. Official warnings are at <a href="https://www.weather.gov/">weather.gov</a>. Radar data: NOAA, National Weather Service.</p>
+</article>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
